@@ -158,6 +158,12 @@ resource "azurerm_cdn_frontdoor_security_policy" "security_policy" {
       }
     }
   }
+
+  lifecycle {
+    replace_triggered_by = [
+      azurerm_cdn_frontdoor_custom_domain.custom_domain[each.key]
+    ]
+  }
 }
 resource "azurerm_cdn_frontdoor_firewall_policy" "default_waf_policy" {
   for_each = { for frontend in var.frontends : frontend.name => frontend
