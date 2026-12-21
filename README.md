@@ -33,6 +33,7 @@ No requirements.
 | global\_blocklist | Custom WAF rules applied to every frontend policy before frontend-specific rules | `list(object)` | `[]` | no |
 | new\_frontends | Variable holds new frontdoor configuration |     `map`      |      {}       | no |
 | front\_door\_sku\_name | Specifies the SKU for this Front Door Profile |    `string`    |     null      | no |
+| response\_timeout\_seconds | Origin response timeout for all routes on the profile. Omit to use the provider default. | `number` | `null` | no |
 
 ## Global WAF blocklist
 

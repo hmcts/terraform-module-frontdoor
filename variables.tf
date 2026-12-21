@@ -21,6 +21,12 @@ variable "frontends" {
   type        = any
 }
 
+variable "response_timeout_seconds" {
+  description = "Origin response timeout in seconds for all routes on the Front Door profile."
+  type        = number
+  default     = null
+}
+
 variable "subscription_id" {
   description = "Enter ID of subscription frontdoor is deployed to"
   type        = string

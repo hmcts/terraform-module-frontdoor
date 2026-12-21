@@ -1,8 +1,9 @@
 resource "azurerm_cdn_frontdoor_profile" "front_door" {
-  name                = var.name == null ? "${var.project}-${var.env}" : var.name
-  resource_group_name = var.resource_group
-  sku_name            = var.front_door_sku_name
-  tags                = var.common_tags
+  name                     = var.name == null ? "${var.project}-${var.env}" : var.name
+  resource_group_name      = var.resource_group
+  sku_name                 = var.front_door_sku_name
+  response_timeout_seconds = var.response_timeout_seconds
+  tags                     = var.common_tags
 
   lifecycle {
     ignore_changes = [identity]
